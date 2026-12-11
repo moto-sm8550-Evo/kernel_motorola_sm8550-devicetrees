@@ -1921,7 +1921,7 @@
 	};
 
 	ufshc_mem: ufshc@1d84000 {
-		compatible = "qcom,ufshc";
+		compatible = "qcom,kalama-ufshc";
 		reg = <0x1d84000 0x3000>,
 		      <0x1d88000 0x8000>,
 		      <0x1d90000 0x9000>;

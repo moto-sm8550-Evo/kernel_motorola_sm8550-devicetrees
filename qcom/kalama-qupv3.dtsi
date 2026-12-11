@@ -66,7 +66,7 @@
 
 		/* Debug UART Instance */
 		qupv3_se7_2uart: qcom,qup_uart@a9c000 {
-			compatible = "qcom,geni-debug-uart";
+			compatible = "qcom,kalama-geni-debug-uart";
 			reg = <0xa9c000 0x4000>;
 			reg-names = "se_phys";
 			interrupts = <GIC_SPI 579 IRQ_TYPE_LEVEL_HIGH>;

@@ -3,7 +3,7 @@
 
 &soc {
 	usb0: ssusb@a600000 {
-		compatible = "qcom,dwc-usb3-msm";
+		compatible = "qcom,kalama-dwc-usb3-msm";
 		reg = <0xa600000 0x100000>,
 			<0x1fc6000 0x4>;
 		reg-names = "core_base",
@@ -54,8 +54,10 @@
 				<&aggre1_noc MASTER_USB3_0 &config_noc SLAVE_IPA_CFG>,
 				<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_USB3_0>;
 		dwc3@a600000 {
-			compatible = "snps,dwc3";
+			compatible = "qcom,kalama-dwc3";
 			reg = <0xa600000 0xd93c>;
+			/* xHCI secondary interrupter for USB audio offload */
+			num-hc-interrupters = /bits/ 16 <3>;
 
 			iommus = <&apps_smmu 0x40 0x0>;
 			qcom,iommu-dma = "atomic";
