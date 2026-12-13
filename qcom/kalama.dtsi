@@ -1788,7 +1788,12 @@
 	};
 
 	cpufreq_hw: qcom,cpufreq-hw {
-		compatible = "qcom,cpufreq-epss";
+		/*
+		 * The SM8550 LUT records the core count on every row, also in
+		 * the one-core prime domain; without the SoC compatible the
+		 * 6.18 driver drops all of cpu7's rows as turbo-only.
+		 */
+		compatible = "qcom,sm8550-cpufreq-epss", "qcom,cpufreq-epss";
 		reg = <0x17D91000 0x1000>,
 		      <0x17D92000 0x1000>,
 		      <0x17D93000 0x1000>;
@@ -2376,8 +2381,12 @@
 
 	cache-controller@25000000 {
 		compatible = "qcom,kalama-llcc", "qcom,llcc-v41";
-		reg = <0x25000000 0x800000> , <0x25800000 0x200000>;
-		reg-names = "llcc_base", "llcc_broadcast_base";
+		/* One window per bank, as the 6.18 llcc-qcom driver maps them. */
+		reg = <0x25000000 0x200000>, <0x25200000 0x200000>,
+		      <0x25400000 0x200000>, <0x25600000 0x200000>,
+		      <0x25800000 0x200000>;
+		reg-names = "llcc0_base", "llcc1_base", "llcc2_base",
+			    "llcc3_base", "llcc_broadcast_base";
 		interrupts = <GIC_SPI 266 IRQ_TYPE_LEVEL_HIGH>;
 		cap-based-alloc-and-pwr-collapse;
 

@@ -160,6 +160,8 @@
 &eusb2_phy0 {
 	dummy-supply = <&pm8550b_eusb2_repeater>;
 	usb-repeater = <&pm8550b_eusb2_repeater>;
+	/* The 6.18 eusb2 PHY driver takes its repeater as a generic PHY. */
+	phys = <&pm8550b_eusb2_repeater>;
 };
 
 &usb0 {

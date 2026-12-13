@@ -73,7 +73,8 @@
 };
 
 &pm8550b_eusb2_repeater {
-	qcom,host-param-override-seq =
+	/* Name read by the 6.18 repeater driver (5.15: qcom,host-param-override-seq). */
+	qcom,param-override-seq-host =
 		/* <value reg_offset> */
 		/* Adjust HS trasmit amplitude */
 		<0xa 0x51
